@@ -1,0 +1,71 @@
+<div class="page-wrapper">
+    <div class="container">
+        <div class="page-header">
+            <h1>📰 All Articles</h1>
+            <p>Discover stories, ideas, and insights from our community</p>
+        </div>
+
+        <% if (typeof currentUser !=='undefined' && currentUser) { %>
+            <div class="action-bar">
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                    Showing <strong style="color: var(--primary-end);">
+                        <%= articles.length %>
+                    </strong> article<%= articles.length !==1 ? 's' : '' %>
+                </p>
+                <a href="/articles/new" class="btn btn-accent" id="btn-new-article">✨ New Article</a>
+            </div>
+            <% } %>
+
+                <% if (articles.length===0) { %>
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📝</div>
+                        <h3>No articles yet</h3>
+                        <p>Be the first to share your thoughts with the community!</p>
+                        <% if (typeof currentUser !=='undefined' && currentUser) { %>
+                            <a href="/articles/new" class="btn btn-primary">Create Your First Article</a>
+                            <% } else { %>
+                                <a href="/register" class="btn btn-primary">Join BlogVerse</a>
+                                <% } %>
+                    </div>
+                    <% } else { %>
+                        <div class="articles-grid">
+                            <% articles.forEach(function(article) { %>
+                                <div class="article-card">
+                                    <div class="article-card-body">
+                                        <h2 class="article-card-title">
+                                            <a href="/articles/<%= article._id %>">
+                                                <%= article.title %>
+                                            </a>
+                                        </h2>
+                                        <p class="article-card-excerpt">
+                                            <%= article.content.substring(0, 160) %>
+                                                <%= article.content.length> 160 ? '...' : '' %>
+                                        </p>
+                                        <div class="article-card-meta">
+                                            <div class="article-card-author">
+                                                <div class="author-avatar">
+                                                    <%= article.author ? article.author.username.charAt(0) : '?' %>
+                                                </div>
+                                                <span>
+                                                    <%= article.author ? article.author.username : 'Unknown' %>
+                                                </span>
+                                                <% if (article.author && article.author.role==='admin' ) { %>
+                                                    <span class="role-badge admin"
+                                                        style="font-size: 0.6rem; padding: 2px 6px;">admin</span>
+                                                    <% } %>
+                                            </div>
+                                            <div class="article-card-stats">
+                                                <span>💬 <%= article.comments ? article.comments.length : 0 %></span>
+                                                <span class="article-card-date">
+                                                    <%= new Date(article.createdAt).toLocaleDateString('en-US', {
+                                                        month: 'short' , day: 'numeric' , year: 'numeric' }) %>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <% }); %>
+                        </div>
+                        <% } %>
+    </div>
+</div>

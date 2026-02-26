@@ -1,0 +1,10 @@
+<div class="error-page">
+    <div class="error-code">
+        <%= typeof statusCode !=='undefined' ? statusCode : '404' %>
+    </div>
+    <h2>
+        <%= typeof message !=='undefined' ? message : 'Page Not Found' %>
+    </h2>
+    <p>The page you're looking for doesn't exist or an error occurred.</p>
+    <a href="/articles" class="btn btn-primary">← Back to Home</a>
+</div>

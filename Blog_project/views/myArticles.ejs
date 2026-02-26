@@ -1,0 +1,75 @@
+<div class="page-wrapper">
+    <div class="container">
+        <div class="page-header">
+            <h1>📝
+                <% if (typeof currentUser !=='undefined' && currentUser && currentUser.role==='admin' ) { %>
+                    All Users Articles
+                    <% } else { %>
+                        My Articles
+                        <% } %>
+            </h1>
+            <p>
+                <% if (typeof currentUser !=='undefined' && currentUser && currentUser.role==='admin' ) { %>
+                    Manage all articles across the platform
+                    <% } else { %>
+                        Manage your published articles
+                        <% } %>
+            </p>
+        </div>
+
+        <div class="action-bar">
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+                <strong style="color: var(--primary-end);">
+                    <%= articles.length %>
+                </strong> article<%= articles.length !==1 ? 's' : '' %>
+            </p>
+            <a href="/articles/new" class="btn btn-accent">✨ New Article</a>
+        </div>
+
+        <% if (articles.length===0) { %>
+            <div class="empty-state">
+                <div class="empty-state-icon">✍️</div>
+                <h3>No articles yet</h3>
+                <p>You have not written any articles. Start creating!</p>
+                <a href="/articles/new" class="btn btn-primary">Write Your First Article</a>
+            </div>
+            <% } else { %>
+                <div class="articles-grid">
+                    <% articles.forEach(function(article) { %>
+                        <div class="article-card">
+                            <div class="article-card-body">
+                                <h2 class="article-card-title">
+                                    <a href="/articles/<%= article._id %>">
+                                        <%= article.title %>
+                                    </a>
+                                </h2>
+                                <p class="article-card-excerpt">
+                                    <%= article.content.substring(0, 140) %>
+                                        <%= (article.content.length> 140) ? '...' : '' %>
+                                </p>
+                                <div class="article-card-meta">
+                                    <div class="article-card-author">
+                                        <div class="author-avatar">
+                                            <%= article.author ? article.author.username.charAt(0) : '?' %>
+                                        </div>
+                                        <span>
+                                            <%= article.author ? article.author.username : 'Unknown' %>
+                                        </span>
+                                    </div>
+                                    <div style="display: flex; gap: 8px;">
+                                        <a href="/articles/<%= article._id %>/edit" class="btn btn-secondary btn-sm">✏️
+                                            Edit</a>
+                                        <form action="/articles/<%= article._id %>?_method=DELETE" method="POST"
+                                            style="display:inline;"
+                                            onsubmit="return confirm('Delete this article permanently?')">
+                                            <button type="submit" class="btn btn-danger btn-sm">🗑️ Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <% }); %>
+                </div>
+                <% } %>
+    </div>
+</div>

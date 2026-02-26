@@ -1,0 +1,33 @@
+<nav class="navbar">
+    <div class="container">
+        <a href="/articles" class="navbar-brand">
+            <span class="brand-icon">◆</span>
+            BlogVerse
+        </a>
+
+        <button class="menu-toggle" aria-label="Toggle Navigation">☰</button>
+
+        <ul class="navbar-links">
+            <li><a href="/articles" id="nav-home">🏠 Home</a></li>
+            <% if (typeof currentUser !=='undefined' && currentUser) { %>
+                <li><a href="/my-articles" id="nav-my-articles">📝 My Articles</a></li>
+                <li><a href="/articles/new" id="nav-create">✨ Create Article</a></li>
+                <li><a href="/logout" id="nav-logout">🚪 Logout</a></li>
+                <% } else { %>
+                    <li><a href="/login" id="nav-login">🔑 Login</a></li>
+                    <li><a href="/register" id="nav-register">📋 Register</a></li>
+                    <% } %>
+        </ul>
+
+        <% if (typeof currentUser !=='undefined' && currentUser) { %>
+            <div class="navbar-user">
+                <span class="user-name">
+                    <%= currentUser.username %>
+                </span>
+                <span class="role-badge <%= currentUser.role %>">
+                    <%= currentUser.role %>
+                </span>
+            </div>
+            <% } %>
+    </div>
+</nav>

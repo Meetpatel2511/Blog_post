@@ -1,0 +1,38 @@
+<div class="page-wrapper">
+    <div class="container">
+        <div class="form-container">
+            <a href="/articles" class="back-link">← Back to Articles</a>
+
+            <div class="form-card">
+                <h2>
+                    <%= editing ? '✏️ Edit Article' : '✨ Create Article' %>
+                </h2>
+                <p class="form-subtitle">
+                    <%= editing ? 'Update your article content below' : 'Share your thoughts with the world' %>
+                </p>
+
+                <form action="<%= editing ? '/articles/' + article._id + '?_method=PUT' : '/articles' %>" method="POST"
+                    id="articleForm">
+                    <div class="form-group">
+                        <label for="title">Article Title</label>
+                        <input type="text" id="title" name="title" placeholder="Enter a compelling title..."
+                            value="<%= editing && article ? article.title : '' %>" required maxlength="200">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="content">Content</label>
+                        <textarea id="content" name="content" placeholder="Write your article content here..." required
+                            rows="12"><%= editing && article ? article.content : '' %></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="/articles" class="btn btn-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <%= editing ? '💾 Update Article' : '🚀 Publish Article' %>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
